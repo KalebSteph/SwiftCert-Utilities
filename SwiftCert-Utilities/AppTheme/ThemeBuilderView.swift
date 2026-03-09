@@ -9,36 +9,35 @@ import SwiftUI
 
 struct ThemeBuilderView: View {
     
-    @State var isDarkMode: Bool = false
+    @State private var isDarkMode = false
     
     var body: some View {
-        ZStack {
+        ZStack{
                     
-                    // Background color changes
+                    // This changes the background color on toggle
                     (isDarkMode ? Color.black : Color.white)
                         .ignoresSafeArea()
                     
                     VStack(spacing: 20) {
                         
-                        // Status text
+                        // This changes the text to make it say if its light or dark mode
                         Text(isDarkMode ? "Dark Mode Enabled" : "Light Mode Enabled")
                             .font(.title)
                             .fontWeight(.bold)
                             .foregroundColor(isDarkMode ? .white : .black)
                         
-                        // Image based on mode
-                        Image(systemName: isDarkMode ? "moon.fill" : "sun.max.fill")
+                        // Changes the image from the sun to the moon
+                        Image( isDarkMode ? "customMoon" : "customSun")
                             .resizable()
                             .scaledToFit()
                             .frame(width: 120, height: 120)
                             .foregroundColor(isDarkMode ? .yellow : .orange)
                         
-                        // Toggle to change theme
-                        Toggle("Enable Dark Mode", isOn: $isDarkMode)
-                            .padding()
-                            .foregroundColor(isDarkMode ? .white : .black)
+                        
+                       ThemeSettingView(isDarkMode: $isDarkMode)
                     }
                 }
+       
             }
         }
 
